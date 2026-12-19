@@ -92,7 +92,7 @@ function e(string $value): string
                     </label>
 
                     <input
-                        type="number"
+                        type="text"
                         class="form-control"
                         id="harga"
                         name="harga"

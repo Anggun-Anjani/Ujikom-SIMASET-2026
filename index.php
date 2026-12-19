@@ -152,28 +152,33 @@ function e(string|int $value): string
 
                     <thead>
                         <tr>
+                            <th width="60">No.</th>
                             <th width="80">ID</th>
                             <th>Nama</th>
                             <th>Email</th>
-                            <th width="100">Aksi</th>
+                            <th width="150">Aksi</th>
                         </tr>
                     </thead>
+                    
                     
                     <tbody>
 
                         <?php if (empty($dataPengguna)): ?>
 
                             <tr>
-                                <td colspan="4" class="text-center text-secondary py-3">
+                                <td colspan="5" class="text-center text-secondary py-3">
                                     Tidak ada data pengguna.
                                 </td>
                             </tr>
 
                         <?php else: ?>
 
+                            <?php $noPengguna = 1; ?>
+
                             <?php foreach ($dataPengguna as $row): ?>
 
                                 <tr>
+                                    <td><?= $noPengguna++ ?></td>
                                     <td><?= e($row['id_pengguna']) ?></td>
                                     <td><?= e($row['nama']) ?></td>
                                     <td><?= e($row['email']) ?></td>
@@ -254,30 +259,34 @@ function e(string|int $value): string
 
                     <thead>
                         <tr>
+                            <th width="60">No.</th>
                             <th width="80">ID</th>
                             <th>Nama Produk</th>
                             <th>Harga</th>
                             <th>Stok</th>
-                            <th width="100">Aksi</th>
+                            <th width="150">Aksi</th>
                         </tr>
                     </thead>
-
+                    
                     
                     <tbody>
 
                         <?php if (empty($dataProduk)): ?>
 
                             <tr>
-                                <td colspan="5" class="text-center text-secondary py-3">
+                                <td colspan="6" class="text-center text-secondary py-3">
                                     Tidak ada data produk.
                                 </td>
                             </tr>
 
                         <?php else: ?>
 
+                            <?php $noProduk = 1; ?>
+
                             <?php foreach ($dataProduk as $row): ?>
 
                                 <tr>
+                                    <td><?= $noProduk++ ?></td>
                                     <td><?= e($row['id_produk']) ?></td>
                                     <td><?= e($row['nama_produk']) ?></td>
 
@@ -287,7 +296,6 @@ function e(string|int $value): string
 
                                     <td><?= e($row['stok']) ?></td>
 
-                                    
                                     <td>
                                         <div class="d-flex gap-1">
 
@@ -313,7 +321,6 @@ function e(string|int $value): string
 
                                         </div>
                                     </td>
-
                                 </tr>
 
                             <?php endforeach; ?>
@@ -321,7 +328,6 @@ function e(string|int $value): string
                         <?php endif; ?>
 
                     </tbody>
-
 
                 </table>
 

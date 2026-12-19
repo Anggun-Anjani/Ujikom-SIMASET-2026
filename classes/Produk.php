@@ -14,7 +14,7 @@ class Produk
     // Mengambil seluruh data produk
     public function getAll(): array
     {
-        $sql = "SELECT * FROM produk ORDER BY id_produk DESC";
+        $sql = "SELECT * FROM produk ORDER BY id_produk ASC";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
 
@@ -84,10 +84,23 @@ class Produk
     public function delete(int $id): bool
     {
         $sql = "DELETE FROM produk WHERE id_produk = :id";
-
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
 
-        return $stmt->rowCount() > 0;
+        $berhasil = $stmt->rowCount() > 0;
+
+        if ($berhasil) {
+            $total = (int) $this->pdo
+                ->query("SELECT COUNT(*) FROM produk")
+                ->fetchColumn();
+
+            if ($total === 0) {
+                $this->pdo->exec(
+                    "ALTER TABLE produk AUTO_INCREMENT = 1"
+                );
+            }
+        }
+
+        return $berhasil;
     }
 }

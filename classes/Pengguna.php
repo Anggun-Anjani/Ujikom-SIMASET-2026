@@ -14,7 +14,7 @@ class Pengguna
     // Mengambil seluruh data pengguna
     public function getAll(): array
     {
-        $sql = "SELECT * FROM pengguna ORDER BY id_pengguna DESC";
+        $sql = "SELECT * FROM pengguna ORDER BY id_pengguna ASC";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
 
@@ -72,14 +72,26 @@ class Pengguna
         ]);
     }
 
-    // Menghapus data pengguna
-    public function delete(int $id): bool
-    {
-        $sql = "DELETE FROM pengguna WHERE id_pengguna = :id";
+public function delete(int $id): bool
+{
+    $sql = "DELETE FROM pengguna WHERE id_pengguna = :id";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute(['id' => $id]);
 
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute(['id' => $id]);
+    $berhasil = $stmt->rowCount() > 0;
 
-        return $stmt->rowCount() > 0;
+    if ($berhasil) {
+        $total = (int) $this->pdo
+            ->query("SELECT COUNT(*) FROM pengguna")
+            ->fetchColumn();
+
+        if ($total === 0) {
+            $this->pdo->exec(
+                "ALTER TABLE pengguna AUTO_INCREMENT = 1"
+            );
+        }
     }
+
+    return $berhasil;
+}
 }
